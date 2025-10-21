@@ -1,0 +1,61 @@
+<div class="examen-container">
+    <div class="header">
+      <div>
+        <h2>Exámenen laboratorio/auxiliar</h2>
+        <p>Consulta ID: {{ idConsulta }}</p>
+      </div>
+      <button mat-flat-button color="primary" (click)="agregar()">
+        <mat-icon>add</mat-icon>
+        Agregar un examen
+      </button>
+    </div>
+  
+    @if (examenes().length > 0) {
+      <div class="examen-list">
+        @for (examen of examenes(); track examen.id_examen) {
+          <mat-card class="examen-card mat-elevation-z3">
+            <mat-card-header>
+              <mat-card-title>{{ examen.tipo_examen }}</mat-card-title>
+            </mat-card-header>
+  
+            <mat-card-content>
+              <p><strong>Diagnóstico:</strong> {{ examen.diagnt_presuntivo }}</p>
+              <div>
+                <p><strong>PDF subido:</strong> {{ examen.pdf_examen }}</p>
+                <button mat-icon-button color="primary" (click)="verPdf(examen.pdf_examen)">
+                    <mat-icon>visibility</mat-icon>
+                  </button>
+                  <button mat-icon-button color="accent" (click)="descargarPdf(examen.pdf_examen)">
+                    <mat-icon>download</mat-icon>
+                  </button>
+              </div>
+              
+            </mat-card-content>
+  
+            <mat-card-actions align="end">
+              
+              <button mat-icon-button color="warn" (click)="eliminar(examen.id_examen)">
+                <mat-icon>delete</mat-icon>
+              </button>
+              <button mat-icon-button color="warn" >
+                <mat-icon>edit</mat-icon>
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        }
+      </div>
+    } @else {
+      <p class="no-data">No hay exámenes registrados para esta consulta.</p>
+    }
+  </div>
+  
+  <!-- 🧾 Modal visor PDF -->
+  @if (pdfActual()) {
+    <div class="pdf-overlay">
+      <div class="pdf-viewer">
+        <button class="close-btn" (click)="cerrarPdf()">✕</button>
+        <iframe [src]="'/assets/pdf/' + pdfActual()" frameborder="0"></iframe>
+      </div>
+    </div>
+  }
+  

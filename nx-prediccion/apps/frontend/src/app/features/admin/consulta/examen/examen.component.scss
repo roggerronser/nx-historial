@@ -1,0 +1,146 @@
+:host {
+  display: block;
+}
+
+.examen-container {
+  padding: 16px;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    margin-bottom: 24px;
+
+    .header-text {
+      max-width: 600px;
+      h2 {
+        margin: 0;
+        font-size: 22px;
+      }
+      p {
+        margin: 4px 0 0;
+        color: #666;
+      }
+    }
+
+    button {
+      height: 40px;
+    }
+  }
+
+  .examen-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 16px;
+  }
+
+  .examen-card {
+    border-radius: 12px;
+    transition: transform 0.2s ease;
+    &:hover {
+      transform: scale(1.02);
+    }
+
+    mat-card-title {
+      font-weight: bold;
+      color: #1976d2;
+    }
+
+    .consulta-info {
+      margin-top: 8px;
+      background: #f7f9fc;
+      padding: 8px;
+      border-radius: 8px;
+      font-size: 14px;
+      p {
+        margin: 2px 0;
+      }
+    }
+
+    .no-consulta {
+      color: #b71c1c;
+      font-weight: 500;
+    }
+  }
+
+  .no-data {
+    text-align: center;
+    color: #777;
+    margin-top: 40px;
+  }
+}
+.examen-container {
+  margin-top: 1rem;
+
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 1rem;
+    h2 {
+      margin: 0;
+      color: #512da8;
+    }
+    button {
+      border-radius: 2rem;
+    }
+  }
+
+  .examen-list {
+    display: grid;
+    gap: 1rem;
+  }
+
+  .examen-card {
+    border-left: 4px solid #7e57c2;
+    padding: 0.5rem 1rem;
+  }
+
+  .no-data {
+    text-align: center;
+    color: #757575;
+    font-style: italic;
+  }
+}
+
+/* PDF overlay estilo modal */
+.pdf-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.8);
+  z-index: 999;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+
+  .pdf-viewer {
+    position: relative;
+    width: 80%;
+    height: 90%;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.5);
+
+    iframe {
+      width: 100%;
+      height: 100%;
+      border: none;
+    }
+
+    .close-btn {
+      position: absolute;
+      top: 8px;
+      right: 12px;
+      background: #d32f2f;
+      border: none;
+      color: white;
+      border-radius: 50%;
+      width: 36px;
+      height: 36px;
+      font-size: 18px;
+      cursor: pointer;
+    }
+  }
+}

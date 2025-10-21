@@ -1,0 +1,24 @@
+:host {
+  display: block;
+}
+.form-container {
+  display: grid;
+  gap: 16px;
+  max-width: 400px auto;
+  margin: auto;
+}
+
+.actions {
+  display: flex;
+  justify-content: space-between;
+}
+
+.btn-cancelar {
+  background-color: #DC9028;
+  color: white;
+}
+
+.btn-crear {
+  background-color: #800080;
+  color: white;
+}

@@ -1,0 +1,72 @@
+<h2>{{ modo === 'add' ? 'Registrar nueva vacuna' : 'Editar vacuna' }}</h2>
+
+<div class="formulario">
+
+  <!-- Campos normales de vacuna -->
+  <mat-form-field appearance="outline">
+    <mat-label>N° de vacuna</mat-label>
+    <input matInput [(ngModel)]="vacuna.nro_vacuna" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Aplicación</mat-label>
+    <input matInput [(ngModel)]="vacuna.aplicacion_vacuna" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Enfermedad</mat-label>
+    <input matInput [(ngModel)]="vacuna.enfermedad_vacuna" />
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Fecha de vacuna</mat-label>
+    <input matInput [matDatepicker]="picker1" [(ngModel)]="vacuna.fecha_vacuna" />
+    <mat-datepicker-toggle matSuffix [for]="picker1"></mat-datepicker-toggle>
+    <mat-datepicker #picker1></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Próxima vacuna</mat-label>
+    <input matInput [matDatepicker]="picker2" [(ngModel)]="vacuna.proxima_vacuna" />
+    <mat-datepicker-toggle matSuffix [for]="picker2"></mat-datepicker-toggle>
+    <mat-datepicker #picker2></mat-datepicker>
+  </mat-form-field>
+
+  <mat-form-field appearance="outline">
+    <mat-label>Paciente</mat-label>
+    <mat-select [(ngModel)]="vacuna.id_paciente">
+      <mat-option *ngFor="let p of pacientes" [value]="p.id_paciente">
+        {{ p.paciente }} ({{ p.especie }} - {{ p.raza }})
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+
+  <!-- Tipos de vacuna con botón + que abre acción -->
+  <mat-form-field appearance="outline">
+    <mat-label>Tipos de vacuna</mat-label>
+    <mat-select [(ngModel)]="vacuna.id_tipo_vacuna" multiple>
+      <mat-option *ngFor="let tipo of tiposVacuna()" [value]="tipo.id_tipo_vacuna">
+        {{ tipo.tipo_vacuna }}
+        <button mat-icon-button color="accent" (click)="editarTipo(tipo); $event.stopPropagation()">
+          <mat-icon>edit</mat-icon>
+        </button>
+        <button mat-icon-button color="warn" (click)="eliminarTipo(tipo); $event.stopPropagation()">
+          <mat-icon>delete</mat-icon>
+        </button>
+      </mat-option>
+    </mat-select>
+  </mat-form-field>
+  
+  <!-- Botón + separado -->
+  <button mat-mini-fab color="primary" (click)="abrirAgregarNuevoTipo()" matTooltip="Agregar nuevo tipo">
+    <mat-icon>add</mat-icon>
+  </button>
+  
+
+  <div class="acciones">
+    <button mat-raised-button color="primary" (click)="guardarVacuna()">
+      {{ modo === 'add' ? 'Guardar' : 'Actualizar' }}
+    </button>
+    <button mat-button color="warn" (click)="cancelar()">Cancelar</button>
+  </div>
+</div>

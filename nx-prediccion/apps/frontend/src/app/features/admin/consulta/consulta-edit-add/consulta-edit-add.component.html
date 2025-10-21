@@ -1,0 +1,53 @@
+<form [formGroup]="form" class="form-container">
+
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Dueño (Cliente)</mat-label>
+      <mat-select formControlName="id_cliente">
+        <mat-option *ngFor="let c of clientes" [value]="c.id_cliente">
+          {{ c.nombres }} {{ c.apellidos }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Paciente</mat-label>
+      <mat-select formControlName="id_paciente">
+        <mat-option *ngFor="let p of pacientes" [value]="p.id_paciente">
+          {{ p.paciente }}
+        </mat-option>
+      </mat-select>
+    </mat-form-field>
+  
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Fecha de Consulta</mat-label>
+      <input matInput type="date" formControlName="fecha_consulta">
+    </mat-form-field>
+  
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Anamnesis</mat-label>
+      <input matInput formControlName="anamnesis">
+    </mat-form-field>
+  
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Característica</mat-label>
+      <input matInput formControlName="caracteristica">
+    </mat-form-field>
+  
+    <!-- Ejemplo de otros campos -->
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Edad</mat-label>
+      <input matInput type="number" formControlName="edad">
+    </mat-form-field>
+  
+    <mat-form-field appearance="outline" class="full-width">
+      <mat-label>Temperatura (°C)</mat-label>
+      <input matInput type="number" formControlName="temperatura">
+    </mat-form-field>
+  
+    <div class="actions">
+      <button mat-raised-button color="primary" type="button" (click)="guardar()">Guardar</button>
+      <button mat-raised-button type="button" (click)="cancelar()">Cancelar</button>
+    </div>
+  
+  </form>
+  
